@@ -40,7 +40,7 @@ jobs:
           new=pathlib.Path(path).read_text()
           pattern=r"(^theorem functionFieldMapOfGenericPoint_comp_of_curves\b[\s\S]*? := by\n)  sorry(?=\n)"
           body=re.search(r'BODY41="""([\s\S]*?)"""',pathlib.Path("../engine/amrfvs/research_synthesis.py").read_text())[1].rstrip()
-          expected,n=re.subn(pattern,lambda m:m[1]+body,old)
+          expected,n=re.subn(pattern,lambda m:m[1]+body,old,flags=re.M)
           assert n==1 and new==expected
           changed=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines())
           assert changed=={path,".github/workflows/amrfvs-prerequisite-41.yml"},changed
