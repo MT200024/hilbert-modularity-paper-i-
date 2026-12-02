@@ -1,0 +1,121 @@
+name: AMRFVS strict prerequisite replay
+on:
+  push:
+    branches: [amrfvs/deep-cusp-prerequisite-41]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deep-cusp-prerequisite-41
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: research
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MT200024/AMRFVS
+          ref: 717b805077b49afc0c7440ce4870e34bdd7084df
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check exact source change against immutable public baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research
+          python - <<'PY'
+          import subprocess, re, pathlib
+          base="30039f342690da7b4a9c34295105beee8eaee81e"
+          path="HilbertModularity/Hypergeometric/GaloisRealizationQuotientFunctionField.lean"
+          old=subprocess.check_output(["git","show",base+":"+path],text=True)
+          new=pathlib.Path(path).read_text()
+          pattern=r"(^theorem functionFieldMapOfGenericPoint_comp_of_curves\b[\s\S]*? := by\n)  sorry(?=\n)"
+          body=re.search(r'BODY41="""([\s\S]*?)"""',pathlib.Path("../engine/amrfvs/research_synthesis.py").read_text())[1].rstrip()
+          expected,n=re.subn(pattern,lambda m:m[1]+body,old)
+          assert n==1 and new==expected
+          changed=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines())
+          assert changed=={path,".github/workflows/amrfvs-prerequisite-41.yml"},changed
+          PY
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          tar xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none --no-modify-path
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: research/.lake/build
+          key: amrfvs-prerequisite41-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+      - name: Restore pinned Mathlib cache
+        working-directory: research
+        run: lake exe cache get
+      - name: Build actual patched research library
+        working-directory: engine
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from amrfvs.resource_manager import build
+          r=build(Path("../research").resolve(),"HilbertModularity",Path("../evidence/build").resolve(),trusted=True,threads=4,timeout=3600)
+          assert r["status"]=="passed",r
+          PY
+      - name: Strictly audit repaired original declaration and report downstream status
+        working-directory: engine
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from amrfvs.reuse_audit import audit
+          from amrfvs.article_pipeline import documented
+          root=Path("../research").resolve()
+          out=Path("../evidence"); out.mkdir(exist_ok=True)
+          target="AlgebraicGeometry.Scheme.functionFieldMapOfGenericPoint_comp_of_curves"
+          direct=audit(root,"HilbertModularity",[target],trusted=True,timeout=180)
+          (out/"strict-original.json").write_text(json.dumps(direct,indent=2))
+          assert direct["strict_reuse_candidates"]==1,"Repaired original declaration failed strict audit"
+          names=list(dict.fromkeys(documented(root)["audit_targets"]))
+          downstream=[]
+          for i in range(0,len(names),8):
+              downstream.append(audit(root,"HilbertModularity",names[i:i+8],trusted=True,timeout=180))
+          (out/"downstream-audit.json").write_text(json.dumps(downstream,indent=2))
+          (out/"status.json").write_text(json.dumps({"repaired_original_strict":True,"manuscript_certified_count":0,"scope":"one public literature prerequisite"},indent=2))
+          PY
+      - name: Export patched Lean source for independent verification
+        working-directory: engine
+        run: |
+          python - <<'PY'
+          import zipfile,json,hashlib
+          from pathlib import Path
+          from amrfvs.article_projects import source_snapshot
+          root=Path("../research").resolve()
+          rows,pin=source_snapshot(root,"HilbertModularity")
+          out=Path("../evidence")
+          data={n:p.read_bytes() for n,p in rows.items()}
+          for n in ("ASSUMPTIONS.md","MANUSCRIPT_ALIGNMENT.md","references.bib"):
+              if (root/n).is_file(): data[n]=(root/n).read_bytes()
+          for n in ("strict-original.json","downstream-audit.json","status.json"):
+              data["AMRFVS-Verification/"+n]=(out/n).read_bytes()
+          data["AMRFVS-VERIFY.md"]=b"Partial research formalization. One repaired original prerequisite passed strict audit; other admitted inputs remain. Run lake exe cache get and lake build. Not a complete manuscript certificate.\n"
+          data["AMRFVS-Verification/source-sha256.json"]=json.dumps({n:hashlib.sha256(v).hexdigest() for n,v in data.items()},indent=2).encode()
+          with zipfile.ZipFile(out/"DeepCusp-prerequisite41-PARTIAL.zip","w",zipfile.ZIP_DEFLATED) as z:
+              for n,v in sorted(data.items()): z.writestr(n,v)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-cusp-prerequisite-41-evidence
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 14
