@@ -58,7 +58,30 @@ theorem functionFieldMapOfGenericPoint_comp_of_curves
     functionFieldMapOfGenericPoint (f ≫ g) hfg =
       (functionFieldMapOfGenericPoint f hf).comp
         (functionFieldMapOfGenericPoint g hg) := by
-  sorry
+  apply RingHom.ext
+  intro x
+  change (f ≫ g).stalkMap (genericPoint X)
+      (Z.presheaf.stalkSpecializes (specializes_of_eq hfg) x) =
+    f.stalkMap (genericPoint X)
+      (Y.presheaf.stalkSpecializes (specializes_of_eq hf)
+        (g.stalkMap (genericPoint Y)
+          (Z.presheaf.stalkSpecializes (specializes_of_eq hg) x)))
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
+  change f.stalkMap (genericPoint X)
+      (g.stalkMap (f.base (genericPoint X))
+        (Z.presheaf.stalkSpecializes (specializes_of_eq hfg) x)) = _
+  congr 1
+  have hc := TopCat.Presheaf.stalkSpecializes_comp Z.presheaf
+    (g.base.hom.map_specializes (specializes_of_eq hf))
+    (specializes_of_eq hg)
+  have hc' := DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp hc) x
+  change Z.presheaf.stalkSpecializes
+      (g.base.hom.map_specializes (specializes_of_eq hf))
+      (Z.presheaf.stalkSpecializes (specializes_of_eq hg) x) =
+    Z.presheaf.stalkSpecializes (specializes_of_eq hfg) x at hc'
+  rw [← hc']
+  exact AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap_apply
+    g (f.base (genericPoint X)) (genericPoint Y) (specializes_of_eq hf) _
 
 /-- Invariance of a selected morphism gives fixedness of its *canonical*
 function-field image.  No second field embedding is chosen. -/
