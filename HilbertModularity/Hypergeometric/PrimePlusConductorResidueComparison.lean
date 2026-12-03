@@ -50,7 +50,12 @@ of the integer map; it contains no Tate, irreducibility or modularity claim. -/
 theorem chosenConductorNativeIntegerMap_isLocalHom
     (p : ℕ) [Fact p.Prime] (m : ℕ) (hm : m.Coprime p) :
     IsLocalHom (chosenConductorNativeIntegerMap p m hm) := by
-  sorry
+  letI : IsNonarchimedeanLocalField (HilbertModularity.Cyclotomic.FullConductorCompletion p) :=
+    NumberField.isNonarchimedeanLocalField_padicCompletion
+      (HilbertModularity.Cyclotomic.cyclotomicField p)
+      (HilbertModularity.Cyclotomic.primeAboveConductor p) p
+  unfold HilbertModularity.Hypergeometric.chosenConductorNativeIntegerMap
+  exact AMRFVSLocalField.integerMap_local _ _
 
 /-- Residue-field map induced by the same fixed-label integer map. -/
 def chosenConductorNativeResidueMap

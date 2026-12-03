@@ -64,3 +64,40 @@ def integerEquiv (e : K ≃+* L) (he : Continuous e) (hei : Continuous e.symm) :
     (a : 𝒪[K]) : (integerEquiv e he hei a : L) = e (a : K) := rfl
 
 end IsNonarchimedeanLocalField
+
+open Filter
+open scoped ValuativeRel NumberField
+
+namespace AMRFVSLocalField
+theorem integerMap_local
+    {K L : Type*} [Field K] [Field L] [ValuativeRel K] [ValuativeRel L]
+    [UniformSpace K] [UniformSpace L] [IsUniformAddGroup K] [IsUniformAddGroup L]
+    [IsNonarchimedeanLocalField K] [IsNonarchimedeanLocalField L]
+    (f : K →+* L) (hf : Continuous f) :
+    IsLocalHom (IsNonarchimedeanLocalField.integerMap f hf) := by
+  letI : (Valued.v (R := K) (Γ₀ := ValuativeRel.ValueGroupWithZero K)).RankOne :=
+    Valuation.RankOne.ofRankLeOneStruct ValuativeRel.IsRankLeOne.nonempty.some
+  letI : (Valued.v (R := L) (Γ₀ := ValuativeRel.ValueGroupWithZero L)).RankOne :=
+    Valuation.RankOne.ofRankLeOneStruct ValuativeRel.IsRankLeOne.nonempty.some
+  letI : NormedField K := Valued.toNormedField K (ValuativeRel.ValueGroupWithZero K)
+  letI : NormedField L := Valued.toNormedField L (ValuativeRel.ValueGroupWithZero L)
+  constructor
+  intro a ha
+  by_contra h
+  have hv : ValuativeRel.valuation K (a : K) < 1 :=
+    (Valuation.Integer.not_isUnit_iff_valuation_lt_one (x := a)).mp h
+  have hn : ‖(a : K)‖ < 1 := Valued.toNormedField.norm_lt_one_iff.mpr hv
+  have ht : Tendsto (fun n : ℕ => (a : K) ^ n) atTop (nhds 0) :=
+    tendsto_pow_atTop_nhds_zero_of_norm_lt_one hn
+  have ht' : Tendsto (fun n : ℕ => (f (a : K)) ^ n) atTop (nhds 0) := by
+    have hcomp := (hf.tendsto 0).comp ht
+    change Tendsto (fun n : ℕ => f ((a : K) ^ n)) atTop (nhds (f 0)) at hcomp
+    simpa only [map_pow, map_zero] using hcomp
+  have hn' : ‖f (a : K)‖ < 1 := tendsto_pow_atTop_nhds_zero_iff_norm_lt_one.mp ht'
+  have hv' : ValuativeRel.valuation L (f (a : K)) < 1 :=
+    Valued.toNormedField.norm_lt_one_iff.mp hn'
+  have hnot : ¬ IsUnit (IsNonarchimedeanLocalField.integerMap f hf a) := by
+    apply Valuation.Integer.not_isUnit_iff_valuation_lt_one.mpr
+    simpa only [IsNonarchimedeanLocalField.coe_integerMap] using hv'
+  exact hnot ha
+end AMRFVSLocalField

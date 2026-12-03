@@ -1,0 +1,118 @@
+name: AMRFVS completion-driven Paper I controller
+on:
+  push:
+    branches: [amrfvs/deep-cusp-continuous]
+    paths-ignore: ['.amrfvs/continuous-state.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: amrfvs-deep-cusp-continuous
+  cancel-in-progress: false
+jobs:
+  continuous:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: research
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MT200024/AMRFVS
+          ref: 4225d75873afc8a3882afdf5c4d0477ca5f60360
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          tar xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none --no-modify-path
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Identify compatible cache scope
+        id: scope
+        working-directory: research
+        run: |
+          set -euo pipefail
+          fingerprint="$(sha256sum lean-toolchain lake-manifest.json HilbertModularity/NumberTheory/LocalFieldMorphisms.lean HilbertModularity/Hypergeometric/PrimePlusConductorResidueComparison.lean HilbertModularity/Hypergeometric/PrimePlusExtendedChecklist.lean | sha256sum | cut -d' ' -f1)"
+          echo "prefix=amrfvs-deep-cusp-v1-${RUNNER_OS}-${RUNNER_ARCH}-${ImageVersion:-unknown}-$fingerprint-" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: restore
+        with:
+          path: research/.lake/build
+          key: ${{ steps.scope.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ steps.scope.outputs.prefix }}
+      - name: Restore pinned Mathlib
+        working-directory: research
+        run: lake exe cache get
+      - name: Integrate, strictly audit, export, then advance immediately
+        env:
+          PYTHONPATH: ${{ github.workspace }}/engine
+        run: |
+          python -m py_compile research/scripts/amrfvs_continuous.py
+          python research/scripts/amrfvs_continuous.py
+      - uses: actions/cache/save@v4
+        if: always() && !cancelled() && steps.restore.outcome == 'success' && hashFiles('research/.lake/build/lib/lean/**/*.olean') != ''
+        with:
+          path: research/.lake/build
+          key: ${{ steps.scope.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-cusp-continuous-evidence
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+  checkpoint:
+    needs: continuous
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: deep-cusp-continuous-evidence
+          path: evidence
+      - name: Persist status checkpoint only on dedicated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/amrfvs/deep-cusp-continuous
+          python - <<'PY'
+          import json, os, pathlib
+          q=json.loads(pathlib.Path("evidence/queue.json").read_text())
+          assert q["source_revision"] == os.environ["GITHUB_SHA"]
+          assert q["branch"] == "amrfvs/deep-cusp-continuous"
+          assert len(q["admissions"]) == 72 and q["manuscript_certified_count"] == 0
+          assert q["paid_requests"] == 0 and not q["private_manuscript_transferred"]
+          safe={k:q[k] for k in ("schema","source_revision","engine_revision","branch","phase","status","original_admissions_discharged","strict_candidate_numbers","manuscript_certified_count","paid_requests","private_manuscript_transferred")}
+          safe["admissions"]=[{k:r.get(k) for k in ("number","documented_name","origin","status")} for r in q["admissions"]]
+          safe["manuscript_obligations"]=q["manuscript_obligations"]
+          safe["evidence_run"]=os.environ["GITHUB_RUN_ID"]
+          p=pathlib.Path(".amrfvs/continuous-state.json")
+          p.parent.mkdir(exist_ok=True)
+          p.write_text(json.dumps(safe,indent=2)+"\n")
+          PY
+          git config user.name "AMRFVS verification bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- .amrfvs/continuous-state.json
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git diff --cached --name-only)" = ".amrfvs/continuous-state.json"
+          git commit -m "AMRFVS: checkpoint campaign evidence [skip ci]"
+          git push origin HEAD:refs/heads/amrfvs/deep-cusp-continuous

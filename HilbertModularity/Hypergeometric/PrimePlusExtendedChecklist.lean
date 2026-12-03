@@ -368,7 +368,16 @@ nothing about Tate actions or Skinner–Wiles hypotheses. -/
 theorem realToFullConductorIntegerMap_isLocalHom
     (p : ℕ) [Fact p.Prime] :
     IsLocalHom (realToFullConductorIntegerMap p) := by
-  sorry
+  letI : IsNonarchimedeanLocalField (HilbertModularity.Cyclotomic.RealCompletion p) :=
+    NumberField.isNonarchimedeanLocalField_padicCompletion
+      (HilbertModularity.Cyclotomic.realCyclotomicField p)
+      (HilbertModularity.Cyclotomic.realPrimeAboveConductor p) p
+  letI : IsNonarchimedeanLocalField (HilbertModularity.Cyclotomic.FullConductorCompletion p) :=
+    NumberField.isNonarchimedeanLocalField_padicCompletion
+      (HilbertModularity.Cyclotomic.cyclotomicField p)
+      (HilbertModularity.Cyclotomic.primeAboveConductor p) p
+  unfold HilbertModularity.Cyclotomic.realToFullConductorIntegerMap
+  exact AMRFVSLocalField.integerMap_local _ _
 
 /-- The induced map of the actual native residue fields. -/
 def realToFullConductorResidueMap (p : ℕ) [Fact p.Prime] :
