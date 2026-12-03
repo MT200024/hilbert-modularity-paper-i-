@@ -1,0 +1,570 @@
+{
+  "schema": 1,
+  "source_revision": "23458ef8d6449c0224005e7d32f5ad012289f2d5",
+  "engine_revision": "4225d75873afc8a3882afdf5c4d0477ca5f60360",
+  "branch": "amrfvs/deep-cusp-continuous",
+  "phase": "integration",
+  "status": "blocked; evidence preserved",
+  "original_admissions_discharged": [],
+  "strict_candidate_numbers": [],
+  "manuscript_certified_count": 0,
+  "paid_requests": 0,
+  "private_manuscript_transferred": false,
+  "admissions": [
+    {
+      "number": 1,
+      "documented_name": "exists_primeFive_cyclotomicPrime_with_reducedRoot_and_realResidue",
+      "origin": "HilbertModularity.Examples.exists_primeFive_cyclotomicPrime_with_reducedRoot_and_realResidue",
+      "status": "unresolved"
+    },
+    {
+      "number": 2,
+      "documented_name": "exists_primeFive_realPrime_of_mod_five_eq_one",
+      "origin": "HilbertModularity.Examples.exists_primeFive_realPrime_of_mod_five_eq_one",
+      "status": "unresolved"
+    },
+    {
+      "number": 3,
+      "documented_name": "integral_and_smoothOfRelativeDimension_one",
+      "origin": "AlgebraicGeometry.DoubleCover.integral_and_smoothOfRelativeDimension_one",
+      "status": "unresolved"
+    },
+    {
+      "number": 4,
+      "documented_name": "genusTwoGeometricFrobeniusPolynomial",
+      "origin": "AlgebraicGeometry.Hyperelliptic.genusTwoGeometricFrobeniusPolynomial",
+      "status": "unresolved"
+    },
+    {
+      "number": 5,
+      "documented_name": "geometricH1_equiv_dualTate_of_pointedJacobian",
+      "origin": "AlgebraicGeometry.Hyperelliptic.geometricH1_equiv_dualTate_of_pointedJacobian",
+      "status": "unresolved"
+    },
+    {
+      "number": 6,
+      "documented_name": "exists_goodReductionModels_outside_finite",
+      "origin": "AlgebraicGeometry.GroupScheme.exists_goodReductionModels_outside_finite",
+      "status": "unresolved"
+    },
+    {
+      "number": 7,
+      "documented_name": "exists_hyperellipticJacobian_goodReduction_withSpecialFiber",
+      "origin": "AlgebraicGeometry.GroupScheme.exists_hyperellipticJacobian_goodReduction_withSpecialFiber",
+      "status": "unresolved"
+    },
+    {
+      "number": 8,
+      "documented_name": "exists_darmon_abelianScheme",
+      "origin": "HilbertModularity.Hypergeometric.exists_darmon_abelianScheme",
+      "status": "unresolved"
+    },
+    {
+      "number": 9,
+      "documented_name": "exists_integralRationalTateComparison",
+      "origin": "HilbertModularity.Hypergeometric.exists_integralRationalTateComparison",
+      "status": "unresolved"
+    },
+    {
+      "number": 10,
+      "documented_name": "exists_primePlusFamilyData",
+      "origin": "HilbertModularity.Hypergeometric.exists_primePlusFamilyData",
+      "status": "unresolved"
+    },
+    {
+      "number": 11,
+      "documented_name": "primePlusDarmonMestreTateRealization_literature",
+      "origin": "HilbertModularity.Hypergeometric.primePlusDarmonMestreTateRealization_literature",
+      "status": "unresolved"
+    },
+    {
+      "number": 12,
+      "documented_name": "smooth_geometricallyReduced_literature",
+      "origin": "AlgebraicGeometry.smooth_geometricallyReduced_literature",
+      "status": "unresolved"
+    },
+    {
+      "number": 13,
+      "documented_name": "darmonMestreChebyshevGenericEndomorphisms",
+      "origin": "HilbertModularity.Hypergeometric.darmonMestreChebyshevGenericEndomorphisms",
+      "status": "unresolved"
+    },
+    {
+      "number": 14,
+      "documented_name": "exists_primePlusRaynaudUniformization_of_scaledModel",
+      "origin": "HilbertModularity.Hypergeometric.exists_primePlusRaynaudUniformization_of_scaledModel",
+      "status": "unresolved"
+    },
+    {
+      "number": 15,
+      "documented_name": "exists_complementCuspGenerators",
+      "origin": "AlgebraicGeometry.ProjectiveLine.exists_complementCuspGenerators",
+      "status": "unresolved"
+    },
+    {
+      "number": 16,
+      "documented_name": "geometricEquiv_of_standard_localMonodromy_charZero",
+      "origin": "AlgebraicGeometry.ProjectiveLine.geometricEquiv_of_standard_localMonodromy_charZero",
+      "status": "unresolved"
+    },
+    {
+      "number": 17,
+      "documented_name": "exists_iso_extending_dense_open_of_smooth_proper_curve",
+      "origin": "AlgebraicGeometry.Scheme.exists_iso_extending_dense_open_of_smooth_proper_curve",
+      "status": "unresolved"
+    },
+    {
+      "number": 18,
+      "documented_name": "exists_rationalTateEndomorphism_polynomial",
+      "origin": "AlgebraicGeometry.GroupScheme.exists_rationalTateEndomorphism_polynomial",
+      "status": "unresolved"
+    },
+    {
+      "number": 19,
+      "documented_name": "localGenericFiber_endomorphism_bijective",
+      "origin": "AlgebraicGeometry.GroupScheme.localGenericFiber_endomorphism_bijective",
+      "status": "unresolved"
+    },
+    {
+      "number": 20,
+      "documented_name": "exists_goodReductionTateSpecialization",
+      "origin": "AlgebraicGeometry.GroupScheme.exists_goodReductionTateSpecialization",
+      "status": "unresolved"
+    },
+    {
+      "number": 21,
+      "documented_name": "goodReduction_dualTateFrobenius_comparison",
+      "origin": "AlgebraicGeometry.GroupScheme.goodReduction_dualTateFrobenius_comparison",
+      "status": "unresolved"
+    },
+    {
+      "number": 22,
+      "documented_name": "labelledDualTate_hodgeTate_of_totallyReal",
+      "origin": "AlgebraicGeometry.GroupScheme.labelledDualTate_hodgeTate_of_totallyReal",
+      "status": "unresolved"
+    },
+    {
+      "number": 23,
+      "documented_name": "exists_labelledTatePairing_of_full_realMultiplication",
+      "origin": "AlgebraicGeometry.GroupScheme.exists_labelledTatePairing_of_full_realMultiplication",
+      "status": "unresolved"
+    },
+    {
+      "number": 24,
+      "documented_name": "exists_fiberLabelledTatePairing_of_generic_full_realMultiplication",
+      "origin": "AlgebraicGeometry.GroupScheme.exists_fiberLabelledTatePairing_of_generic_full_realMultiplication",
+      "status": "unresolved"
+    },
+    {
+      "number": 25,
+      "documented_name": "tateRepresentation_isSemisimple",
+      "origin": "AlgebraicGeometry.GroupScheme.tateRepresentation_isSemisimple",
+      "status": "unresolved"
+    },
+    {
+      "number": 26,
+      "documented_name": "polynomial_derivative_isEtaleAt",
+      "origin": "HilbertModularity.Hyperelliptic.polynomial_derivative_isEtaleAt",
+      "status": "unresolved"
+    },
+    {
+      "number": 27,
+      "documented_name": "commonEulerCompletionAction_isIrreducible_of_coprime",
+      "origin": "HilbertModularity.Hypergeometric.commonEulerCompletionAction_isIrreducible_of_coprime",
+      "status": "unresolved"
+    },
+    {
+      "number": 28,
+      "documented_name": "chosenEffectiveEulerCompatibleSystem_polynomial_properties",
+      "origin": "HilbertModularity.Hypergeometric.chosenEffectiveEulerCompatibleSystem_polynomial_properties",
+      "status": "unresolved"
+    },
+    {
+      "number": 29,
+      "documented_name": "exists_properEulerRealDescent_of_coprime",
+      "origin": "HilbertModularity.Hypergeometric.exists_properEulerRealDescent_of_coprime",
+      "status": "unresolved"
+    },
+    {
+      "number": 30,
+      "documented_name": "commonEulerCompletionAction_isSemisimple",
+      "origin": "HilbertModularity.Hypergeometric.commonEulerCompletionAction_isSemisimple",
+      "status": "unresolved"
+    },
+    {
+      "number": 31,
+      "documented_name": "exists_commonEulerCompletion_frobeniusPolynomial",
+      "origin": "HilbertModularity.Hypergeometric.exists_commonEulerCompletion_frobeniusPolynomial",
+      "status": "unresolved"
+    },
+    {
+      "number": 32,
+      "documented_name": "exists_smoothProperEulerFamily_of_coprime",
+      "origin": "HilbertModularity.Hypergeometric.exists_smoothProperEulerFamily_of_coprime",
+      "status": "unresolved"
+    },
+    {
+      "number": 33,
+      "documented_name": "exists_genericLocalSystem_of_commonRealEulerQuotient",
+      "origin": "HilbertModularity.Hypergeometric.exists_genericLocalSystem_of_commonRealEulerQuotient",
+      "status": "unresolved"
+    },
+    {
+      "number": 34,
+      "documented_name": "commonRealEulerQuotient_generic_localMonodromy_of_coprime",
+      "origin": "HilbertModularity.Hypergeometric.commonRealEulerQuotient_generic_localMonodromy_of_coprime",
+      "status": "unresolved"
+    },
+    {
+      "number": 35,
+      "documented_name": "commonRealEulerQuotientRealization_labelledHodgeTate_of_coprime",
+      "origin": "HilbertModularity.Hypergeometric.commonRealEulerQuotientRealization_labelledHodgeTate_of_coprime",
+      "status": "unresolved"
+    },
+    {
+      "number": 36,
+      "documented_name": "exists_ellAdicCohomologyMorphismPullback",
+      "origin": "AlgebraicGeometry.Scheme.exists_ellAdicCohomologyMorphismPullback",
+      "status": "unresolved"
+    },
+    {
+      "number": 37,
+      "documented_name": "exists_involutionQuotient_of_affineOrbits",
+      "origin": "HilbertModularity.Hypergeometric.exists_involutionQuotient_of_affineOrbits",
+      "status": "unresolved"
+    },
+    {
+      "number": 38,
+      "documented_name": "exists_realEulerReflectionData_of_coprime",
+      "origin": "HilbertModularity.Hypergeometric.exists_realEulerReflectionData_of_coprime",
+      "status": "unresolved"
+    },
+    {
+      "number": 39,
+      "documented_name": "exists_smoothProperPuncturedCurveInvolutionQuotient",
+      "origin": "HilbertModularity.Hypergeometric.exists_smoothProperPuncturedCurveInvolutionQuotient",
+      "status": "unresolved"
+    },
+    {
+      "number": 40,
+      "documented_name": "exists_commonRealEulerQuotientRealization_of_coprime",
+      "origin": "HilbertModularity.Hypergeometric.exists_commonRealEulerQuotientRealization_of_coprime",
+      "status": "unresolved"
+    },
+    {
+      "number": 41,
+      "documented_name": "functionFieldMapOfGenericPoint_comp_of_curves",
+      "origin": "AlgebraicGeometry.Scheme.functionFieldMapOfGenericPoint_comp_of_curves",
+      "status": "integration pending strict replay"
+    },
+    {
+      "number": 42,
+      "documented_name": "properEuler_fixedPrimitive_inertia_eq_one_of_coprime",
+      "origin": "HilbertModularity.Hypergeometric.properEuler_fixedPrimitive_inertia_eq_one_of_coprime",
+      "status": "unresolved"
+    },
+    {
+      "number": 43,
+      "documented_name": "exists_gprvKappaRealCharacter",
+      "origin": "HilbertModularity.Hypergeometric.exists_gprvKappaRealCharacter",
+      "status": "unresolved"
+    },
+    {
+      "number": 44,
+      "documented_name": "chosenGprvKappaRealCharacter_geometricFrobenius",
+      "origin": "HilbertModularity.Hypergeometric.chosenGprvKappaRealCharacter_geometricFrobenius",
+      "status": "unresolved"
+    },
+    {
+      "number": 45,
+      "documented_name": "chosenConductorNativeIntegerMap_isLocalHom",
+      "origin": "HilbertModularity.Hypergeometric.chosenConductorNativeIntegerMap_isLocalHom",
+      "status": "integration pending strict replay"
+    },
+    {
+      "number": 46,
+      "documented_name": "realToFullConductorIntegerMap_isLocalHom",
+      "origin": "HilbertModularity.Cyclotomic.realToFullConductorIntegerMap_isLocalHom",
+      "status": "integration pending strict replay"
+    },
+    {
+      "number": 47,
+      "documented_name": "exists_primePlusDecompositionEquiv",
+      "origin": "HilbertModularity.Hypergeometric.exists_primePlusDecompositionEquiv",
+      "status": "unresolved"
+    },
+    {
+      "number": 48,
+      "documented_name": "localTeichmullerNaturality_literature",
+      "origin": "HilbertModularity.Hypergeometric.localTeichmullerNaturality_literature",
+      "status": "unresolved"
+    },
+    {
+      "number": 49,
+      "documented_name": "abelianVariety_integralTate_unramifiedOutsideFinite",
+      "origin": "HilbertModularity.Hypergeometric.abelianVariety_integralTate_unramifiedOutsideFinite",
+      "status": "unresolved"
+    },
+    {
+      "number": 50,
+      "documented_name": "properEuler_fixedPrimitive_geometricFrobenius_trace_of_coprime",
+      "origin": "HilbertModularity.Hypergeometric.properEuler_fixedPrimitive_geometricFrobenius_trace_of_coprime",
+      "status": "unresolved"
+    },
+    {
+      "number": 51,
+      "documented_name": "exists_adicCompletionIntegersEquiv",
+      "origin": "NumberField.exists_adicCompletionIntegersEquiv",
+      "status": "unresolved"
+    },
+    {
+      "number": 52,
+      "documented_name": "coe_adicCompletionIntegersEquiv_padicInt",
+      "origin": "HilbertModularity.Cyclotomic.coe_adicCompletionIntegersEquiv_padicInt",
+      "status": "unresolved"
+    },
+    {
+      "number": 53,
+      "documented_name": "exists_eigenformCohomologicalActions",
+      "origin": "HilbertModularity.HilbertModularForms.exists_eigenformCohomologicalActions",
+      "status": "unresolved"
+    },
+    {
+      "number": 54,
+      "documented_name": "nonempty_arithmeticIdeleRealization",
+      "origin": "HilbertModularity.HilbertModularForms.nonempty_arithmeticIdeleRealization",
+      "status": "unresolved"
+    },
+    {
+      "number": 55,
+      "documented_name": "nonempty_heckeLevelRefinement",
+      "origin": "HilbertModularity.HilbertModularForms.nonempty_heckeLevelRefinement",
+      "status": "unresolved"
+    },
+    {
+      "number": 56,
+      "documented_name": "skinnerWiles_weightTwoEigenform_withAnalyticData",
+      "origin": "HilbertModularity.HilbertModularForms.skinnerWiles_weightTwoEigenform_withAnalyticData",
+      "status": "unresolved"
+    },
+    {
+      "number": 57,
+      "documented_name": "exists_sphericalEigenform",
+      "origin": "HilbertModularity.HilbertModularForms.exists_sphericalEigenform",
+      "status": "unresolved"
+    },
+    {
+      "number": 58,
+      "documented_name": "character_inertia_range_eq",
+      "origin": "NumberField.LocalGalois.character_inertia_range_eq",
+      "status": "unresolved"
+    },
+    {
+      "number": 59,
+      "documented_name": "integerRing_period_hypotheses",
+      "origin": "PadicComplex.integerRing_period_hypotheses",
+      "status": "unresolved"
+    },
+    {
+      "number": 60,
+      "documented_name": "rayClassGroup_finite",
+      "origin": "HilbertModularity.HeckeCharacter.rayClassGroup_finite",
+      "status": "unresolved"
+    },
+    {
+      "number": 61,
+      "documented_name": "nonempty_narrowClassFieldEquiv",
+      "origin": "HilbertModularity.nonempty_narrowClassFieldEquiv",
+      "status": "unresolved"
+    },
+    {
+      "number": 62,
+      "documented_name": "exists_periodStructure_with_hodgeTateComparison",
+      "origin": "DeRham.exists_periodStructure_with_hodgeTateComparison",
+      "status": "unresolved"
+    },
+    {
+      "number": 63,
+      "documented_name": "geometricFrobenius_eq",
+      "origin": "HilbertModularity.FiniteAlgebraicGaloisCharacter.geometricFrobenius_eq",
+      "status": "unresolved"
+    },
+    {
+      "number": 64,
+      "documented_name": "finiteCharacterTwist_labelledWeightSpace_finrank",
+      "origin": "HodgeTate.finiteCharacterTwist_labelledWeightSpace_finrank",
+      "status": "unresolved"
+    },
+    {
+      "number": 65,
+      "documented_name": "finiteCharacter_unramifiedOutsideFinite",
+      "origin": "HilbertModularity.finiteCharacter_unramifiedOutsideFinite",
+      "status": "unresolved"
+    },
+    {
+      "number": 66,
+      "documented_name": "frobenius_semisimple_detection",
+      "origin": "HilbertModularity.frobenius_semisimple_detection",
+      "status": "unresolved"
+    },
+    {
+      "number": 67,
+      "documented_name": "normalizedDeterminant_comparison_and_weights",
+      "origin": "HodgeTate.normalizedDeterminant_comparison_and_weights",
+      "status": "unresolved"
+    },
+    {
+      "number": 68,
+      "documented_name": "finite_inertia_of_character_zeroWeightSpan",
+      "origin": "HodgeTate.finite_inertia_of_character_zeroWeightSpan",
+      "status": "unresolved"
+    },
+    {
+      "number": 69,
+      "documented_name": "comparison_injective",
+      "origin": "HodgeTate.comparison_injective",
+      "status": "unresolved"
+    },
+    {
+      "number": 70,
+      "documented_name": "finite_inertia_of_character_ne_coefficient_prime",
+      "origin": "HilbertModularity.finite_inertia_of_character_ne_coefficient_prime",
+      "status": "unresolved"
+    },
+    {
+      "number": 71,
+      "documented_name": "isSemisimple_mapCoefficients",
+      "origin": "Representation.isSemisimple_mapCoefficients",
+      "status": "unresolved"
+    },
+    {
+      "number": 72,
+      "documented_name": "residualFactors_independent_of_freeLattice",
+      "origin": "Representation.residualFactors_independent_of_freeLattice",
+      "status": "unresolved"
+    }
+  ],
+  "manuscript_obligations": [
+    {
+      "id": "M01",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M02",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M03",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M04",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M05",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M06",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M07",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M08",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M09",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M10",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M11",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M12",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M13",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M14",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M15",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M16",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M17",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M18",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M19",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M20",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M21",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M22",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M23",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M24",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M25",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M26",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M27",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M28",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M29",
+      "status": "private fidelity not assessed"
+    },
+    {
+      "id": "M30",
+      "status": "private fidelity not assessed"
+    }
+  ],
+  "evidence_run": "47058650584"
+}
