@@ -1,12 +1,20 @@
 {
   "schema": 1,
-  "source_revision": "23458ef8d6449c0224005e7d32f5ad012289f2d5",
+  "source_revision": "ebeb767dc9ab58cad75b9f89d81bda58cba2a989",
   "engine_revision": "4225d75873afc8a3882afdf5c4d0477ca5f60360",
   "branch": "amrfvs/deep-cusp-continuous",
-  "phase": "integration",
-  "status": "blocked; evidence preserved",
-  "original_admissions_discharged": [],
-  "strict_candidate_numbers": [],
+  "phase": "research",
+  "status": "bounded campaign finished; unresolved mathematical or fidelity obligations remain",
+  "original_admissions_discharged": [
+    41,
+    45,
+    46
+  ],
+  "strict_candidate_numbers": [
+    41,
+    45,
+    46
+  ],
   "manuscript_certified_count": 0,
   "paid_requests": 0,
   "private_manuscript_transferred": false,
@@ -255,7 +263,7 @@
       "number": 41,
       "documented_name": "functionFieldMapOfGenericPoint_comp_of_curves",
       "origin": "AlgebraicGeometry.Scheme.functionFieldMapOfGenericPoint_comp_of_curves",
-      "status": "integration pending strict replay"
+      "status": "original integrated; full build and strict target audit passed"
     },
     {
       "number": 42,
@@ -279,13 +287,13 @@
       "number": 45,
       "documented_name": "chosenConductorNativeIntegerMap_isLocalHom",
       "origin": "HilbertModularity.Hypergeometric.chosenConductorNativeIntegerMap_isLocalHom",
-      "status": "integration pending strict replay"
+      "status": "original integrated; full build and strict target audit passed"
     },
     {
       "number": 46,
       "documented_name": "realToFullConductorIntegerMap_isLocalHom",
       "origin": "HilbertModularity.Cyclotomic.realToFullConductorIntegerMap_isLocalHom",
-      "status": "integration pending strict replay"
+      "status": "original integrated; full build and strict target audit passed"
     },
     {
       "number": 47,
@@ -566,5 +574,5 @@
       "status": "private fidelity not assessed"
     }
   ],
-  "evidence_run": "47058650584"
+  "evidence_run": "47078127090"
 }
