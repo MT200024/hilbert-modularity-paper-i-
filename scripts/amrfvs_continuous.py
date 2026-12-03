@@ -41,6 +41,8 @@ def guard():
     source=(ENG/".github/workflows/local-field-prerequisites.yml").read_text()
     helper=ast.literal_eval(next(l.strip()[7:] for l in source.splitlines() if l.strip().startswith("helper=")))
     bodies=ast.literal_eval(next(l.strip()[7:] for l in source.splitlines() if l.strip().startswith("bodies=")))
+    # The standalone helper does not use NumberField scope; its minimal module does not import it.
+    helper=helper.replace("open scoped ValuativeRel NumberField\n","open scoped ValuativeRel\n")
     old=git("show",BASE+":"+FILES["helper"])
     assert (ROOT/FILES["helper"]).read_text()==old.rstrip()+"\n\n"+helper+"\n"
     for n in (45,46):
@@ -57,6 +59,12 @@ def build(module,label):
         result=resource_manager.build(ROOT,module,OUT/"build"/(label+"-"+str(i)),trusted=True,threads=4,timeout=3600)
         save("build-"+label+"-"+str(i)+".json",result)
         if result["status"]=="passed": return
+        for attempt in result["attempts"]:
+            log=Path(attempt["log"])
+            if log.is_file():
+                lines=log.read_text(errors="replace").splitlines()
+                for line in [x for x in lines if x.startswith("error:")][-20:]:
+                    print(line[:1000],flush=True)
         if not any(a["timed_out"] or a["resource_failure"] for a in result["attempts"]): break
     raise RuntimeError("Build blocked: "+module)
 
@@ -83,7 +91,8 @@ def run():
         print(json.dumps(state["events"][-1],ensure_ascii=False),flush=True)
     try:
         event("integration","started")
-        for n in (46,45):
+        build(FILES["helper"].removesuffix(".lean").replace("/","."),"helper")
+        for n in (45,46):
             mod=FILES[n].removesuffix(".lean").replace("/",".")
             build(mod,"module-"+str(n))
             strict(mod,[TARGETS[n]],"module-"+str(n))

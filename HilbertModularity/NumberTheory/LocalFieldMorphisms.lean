@@ -66,7 +66,7 @@ def integerEquiv (e : K ≃+* L) (he : Continuous e) (hei : Continuous e.symm) :
 end IsNonarchimedeanLocalField
 
 open Filter
-open scoped ValuativeRel NumberField
+open scoped ValuativeRel
 
 namespace AMRFVSLocalField
 theorem integerMap_local
