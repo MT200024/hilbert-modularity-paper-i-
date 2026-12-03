@@ -11,7 +11,7 @@ concurrency:
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 220
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,22 +55,78 @@ jobs:
           ./elan-init -y --default-toolchain none --no-modify-path
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.34.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - uses: actions/cache@v4
+      - name: Identify compatible incremental build scope
+        id: scope
+        working-directory: research
+        shell: bash
+        run: |
+          set -euo pipefail
+          fingerprint="$(sha256sum lean-toolchain lake-manifest.json HilbertModularity/Hypergeometric/GaloisRealizationQuotientFunctionField.lean | sha256sum | cut -d' ' -f1)"
+          echo "prefix=amrfvs-prerequisite41-v2-${RUNNER_OS}-${RUNNER_ARCH}-${ImageOS:-ubuntu}-${ImageVersion:-unknown}-$fingerprint-" >> "$GITHUB_OUTPUT"
+      - name: Restore compatible prior build progress
+        id: restore-build
+        uses: actions/cache/restore@v4
         with:
           path: research/.lake/build
-          key: amrfvs-prerequisite41-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+          key: ${{ steps.scope.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ steps.scope.outputs.prefix }}
       - name: Restore pinned Mathlib cache
         working-directory: research
         run: lake exe cache get
-      - name: Build actual patched research library
+      - name: Build only the repaired module and its dependencies
         working-directory: engine
         run: |
           python - <<'PY'
+          import json
           from pathlib import Path
           from amrfvs.resource_manager import build
-          r=build(Path("../research").resolve(),"HilbertModularity",Path("../evidence/build").resolve(),trusted=True,threads=4,timeout=3600)
+          root=Path("../research").resolve()
+          out=Path("../evidence").resolve()
+          out.mkdir(exist_ok=True)
+          module="HilbertModularity.Hypergeometric.GaloisRealizationQuotientFunctionField"
+          r=build(root,module,out/"module-build",trusted=True,threads=4,timeout=3600)
+          (out/"module-build-status.json").write_text(json.dumps(r,indent=2))
           assert r["status"]=="passed",r
           PY
+      - name: Strict audit of the repaired theorem before full replay
+        working-directory: engine
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from amrfvs.reuse_audit import audit
+          root=Path("../research").resolve()
+          target="AlgebraicGeometry.Scheme.functionFieldMapOfGenericPoint_comp_of_curves"
+          module="HilbertModularity.Hypergeometric.GaloisRealizationQuotientFunctionField"
+          report=audit(root,module,[target],trusted=True,timeout=180)
+          Path("../evidence/strict-module-original.json").write_text(json.dumps(report,indent=2))
+          assert report["strict_reuse_candidates"]==1,report
+          PY
+      - name: Build actual patched research library with bounded incremental retries
+        working-directory: engine
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from amrfvs.resource_manager import build
+          root=Path("../research").resolve()
+          out=Path("../evidence").resolve()
+          reports=[]
+          for i in range(2):
+              r=build(root,"HilbertModularity",out/("full-build-"+str(i+1)),trusted=True,threads=4,timeout=3600)
+              reports.append(r)
+              (out/"full-build-status.json").write_text(json.dumps(reports,indent=2))
+              if r["status"]=="passed": break
+              if not any(a["timed_out"] or a["resource_failure"] for a in r["attempts"]): break
+          assert r["status"]=="passed",r
+          PY
+      - name: Save incremental progress even after bounded build failure
+        if: always() && !cancelled() && steps.restore-build.outcome == 'success' && hashFiles('research/.lake/build/lib/lean/**/*.olean') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: research/.lake/build
+          key: ${{ steps.scope.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
       - name: Strictly audit repaired original declaration and report downstream status
         working-directory: engine
         run: |
